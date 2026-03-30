@@ -7,13 +7,14 @@ import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;
 
 @Path("/situacao-cadastral")
 @RegisterRestClient(configKey = "situacao-cadastral-api")
-interface SituacaoCadastralHttpService {
+public interface SituacaoCadastralHttpService {
 
     /* ele vai fazer com que a aplicacao banking-service consiga fazer a requisicao para API externas */
 
     /* o que a API vai retornar? ela vai retornar aquelas informacoes que vamos retornar como sendo uma AgenciaHttp, porque foi o que mapeamos */
     /* o jackson que vai fazer esse mapeamento e converter esse json para uma AgenciaHttp */
     @GET()
+
     @Path("/{cnpj}")
     AgenciaHttp buscarPorCnpj(String cnpj);
 }
